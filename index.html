@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Premium Ludo by SakiL</title>
+    <style>
+        /* ================= CSS: Premium Glassmorphism & 3D Design ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; user-select: none; }
+        
+        body { background: radial-gradient(circle at center, #1a1c29, #0a0b10); color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        
+        /* Glass Panel Container */
+        .container { width: 100%; max-width: 500px; background: rgba(22, 33, 62, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.05); padding: 20px; text-align: center; position: relative; height: 98vh; display: flex; flex-direction: column; justify-content: space-between; }
+        .hidden { display: none !important; }
+        
+        h1 { color: #f1c40f; margin-bottom: 0px; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 5px 15px rgba(241, 196, 15, 0.5); font-weight: 800; font-size: 32px;}
+        .credit { color: #00ffcc; font-size: 14px; font-weight: 600; margin-bottom: 15px; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 255, 204, 0.6); background: rgba(0,0,0,0.3); display: inline-block; padding: 3px 15px; border-radius: 20px; border: 1px solid #00ffcc; }
+        
+        /* Buttons & Inputs */
+        button { background: linear-gradient(135deg, #ff0f7b, #f89b29); border: none; padding: 14px 20px; color: white; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; margin: 10px 0; width: 100%; transition: all 0.3s ease; box-shadow: 0 8px 20px rgba(255, 15, 123, 0.4); text-transform: uppercase; letter-spacing: 1px;}
+        button:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 25px rgba(255, 15, 123, 0.6); }
+        button:active { transform: translateY(2px) scale(0.98); }
+
+        .btn-online { background: linear-gradient(135deg, #00C9FF, #92FE9D); color: #000; box-shadow: 0 8px 20px rgba(0, 201, 255, 0.4); }
+        .btn-join { background: linear-gradient(135deg, #667eea, #764ba2); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); margin:0; }
+        
+        .btn-telegram { background: linear-gradient(135deg, #1c92d2, #f2fcfe); box-shadow: 0 8px 20px rgba(28, 146, 210, 0.4); margin-top: auto; display: inline-flex; justify-content: center; align-items: center; text-decoration: none; padding: 14px 20px; width: 100%; border-radius: 12px; color: #000; font-weight: 800; font-size: 16px; transition: 0.3s; margin-bottom: 10px;}
+        .btn-telegram:hover { transform: translateY(-3px) scale(1.02); }
+
+        input { width: 100%; padding: 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); color: #fff; font-size: 16px; text-align: center; outline: none; transition: 0.3s; font-weight: 600; letter-spacing: 2px;}
+        input:focus { border-color: #00C9FF; box-shadow: 0 0 15px rgba(0, 201, 255, 0.5); }
+
+        /* Room Screen */
+        .room-code-box { font-size: 40px; font-weight: 800; letter-spacing: 10px; color: #00ffcc; margin: 20px 0; text-shadow: 0 0 20px #00ffcc; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 15px; border: 2px dashed #00ffcc;}
+        .player-list { background: rgba(0,0,0,0.4); padding: 15px; border-radius: 15px; margin-bottom: 20px; text-align: left; border: 1px solid rgba(255,255,255,0.05); }
+
+        /* Game Screen Header */
+        .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .menu-btn { background: rgba(255,255,255,0.1); width: auto; padding: 6px 15px; font-size: 12px; margin: 0; box-shadow: none; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; }
+
+        /* ================= Premium Ludo Board ================= */
+        .board-wrapper { padding: 8px; background: linear-gradient(135deg, #4b2e1e, #2a160c); border-radius: 15px; box-shadow: inset 0 0 20px #000, 0 15px 35px rgba(0,0,0,0.9); border: 3px solid #73452b; position: relative; margin: auto 0; }
+        .ludo-board { display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr); width: 100%; aspect-ratio: 1; background: #e8eaed; position: relative; border-radius: 8px; overflow: hidden; border: 2px solid #222;}
+        
+        .cell { border: 0.5px solid rgba(0,0,0,0.15); display: flex; justify-content: center; align-items: center; position: relative; }
+        
+        /* Vibrant Game Colors */
+        .bg-red { background-color: #E74C3C; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+        .bg-green { background-color: #2ECC71; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+        .bg-blue { background-color: #3498DB; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+        .bg-yellow { background-color: #F1C40F; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+        
+        /* 3D Bases */
+        .base { position: absolute; width: 40%; height: 40%; display: flex; justify-content: center; align-items: center; border: 2px solid #111; z-index: 1;}
+        .base-inner { width: 68%; height: 68%; background: #fff; border-radius: 15px; box-shadow: inset 0 5px 15px rgba(0,0,0,0.4), 0 5px 15px rgba(0,0,0,0.5); display: grid; grid-template-columns: 1fr 1fr; gap: 10%; padding: 12%; }
+        .base-circle { width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 5px 10px rgba(0,0,0,0.6); background: #222;}
+        
+        .base.red { top: 0; left: 0; background: linear-gradient(135deg, #ff6b6b, #c0392b); }
+        .base.green { top: 0; right: 0; background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .base.blue { bottom: 0; left: 0; background: linear-gradient(135deg, #3498db, #2980b9); }
+        .base.yellow { bottom: 0; right: 0; background: linear-gradient(135deg, #f1c40f, #f39c12); }
+
+        /* Safe Stars */
+        .safe { position: relative; background: #dcdde1; }
+        .safe::after { content: '★'; position: absolute; color: #555; font-size: 22px; text-shadow: 1px 1px 0px #fff; }
+
+        /* Real 3D Tokens (Guti) */
+        .token { width: 5.5%; height: 5.5%; border-radius: 50%; position: absolute; z-index: 10; cursor: not-allowed; transition: top 0.3s ease, left 0.3s ease, transform 0.3s ease; box-shadow: 0 6px 10px rgba(0,0,0,0.7), inset -3px -5px 8px rgba(0,0,0,0.4), inset 3px 5px 8px rgba(255,255,255,0.8); transform: translate(-50%, -50%); border: 1.5px solid #000; display: flex; justify-content: center; align-items: center;}
+        .token::after { content: ''; width: 40%; height: 40%; background: rgba(255,255,255,0.5); border-radius: 50%; position: absolute; top: 15%; left: 15%; filter: blur(1px); }
+
+        .token.red { background: radial-gradient(circle at 30% 30%, #ff4d4d, #990000); }
+        .token.green { background: radial-gradient(circle at 30% 30%, #4dff4d, #006600); }
+        .token.yellow { background: radial-gradient(circle at 30% 30%, #ffff4d, #999900); }
+        .token.blue { background: radial-gradient(circle at 30% 30%, #4d4dff, #000099); }
+        
+        /* Highlight Valid Moves (Pulsating Ring) */
+        .token.highlight { z-index: 20; cursor: pointer; animation: jumpGlow 0.8s infinite alternate; }
+        @keyframes jumpGlow { 0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 10px #fff, 0 6px 10px rgba(0,0,0,0.7); } 100% { transform: translate(-50%, -60%) scale(1.15); box-shadow: 0 0 25px #fff, 0 15px 15px rgba(0,0,0,0.5); border-color: white;} }
+
+        /* Premium Custom Dice */
+        .controls-area { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; background: rgba(0,0,0,0.4); padding: 12px 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+        .turn-box { text-align: left; }
+        .turn-indicator { font-size: 14px; font-weight: 800; text-transform: uppercase; padding: 6px 15px; border-radius: 8px; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;}
+        
+        .dice { width: 60px; height: 60px; background: linear-gradient(135deg, #ffffff, #e0e0e0); border-radius: 12px; box-shadow: 0 8px 15px rgba(0,0,0,0.6), inset -2px -4px 10px rgba(0,0,0,0.2), inset 2px 4px 10px #fff; cursor: pointer; transition: 0.1s; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 8px; gap: 2px; border: 1px solid #ccc;}
+        .dice:active { transform: translateY(5px); box-shadow: 0 3px 5px rgba(0,0,0,0.6); }
+        .dice.rolling { animation: fastSpin 0.3s linear infinite; box-shadow: 0 0 30px #f1c40f; }
+        
+        .dot { background: #111; border-radius: 50%; width: 100%; height: 100%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.8); display: none; }
+        
+        @keyframes fastSpin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.1); } 100% { transform: rotate(360deg) scale(1); } }
+
+        /* Sleek Chat System */
+        .chat-container { margin-top: 10px; background: rgba(0,0,0,0.5); border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; height: 130px; overflow: hidden; backdrop-filter: blur(5px); }
+        .chat-messages { flex-grow: 1; padding: 10px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+        .chat-messages::-webkit-scrollbar { width: 5px; } .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 5px; }
+        .chat-msg { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 12px; width: fit-content; max-width: 85%; word-wrap: break-word; border: 1px solid rgba(255,255,255,0.05); }
+        .chat-msg.self { background: linear-gradient(135deg, #00C9FF, #92FE9D); color: #000; align-self: flex-end; font-weight: 600; border: none;}
+        .chat-input-area { display: flex; border-top: 1px solid rgba(255,255,255,0.1); }
+        .chat-input-area input { margin: 0; border: none; border-radius: 0; background: transparent; font-size: 14px; text-align: left; padding: 10px 15px; }
+        .chat-input-area button { margin: 0; width: 80px; border-radius: 0; font-size: 14px; padding: 10px; box-shadow: none; background: #ff0f7b; border-bottom-right-radius: 15px;}
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. Main Menu (Lobby) ================= -->
+    <div id="screen-lobby" class="container">
+        <div>
+            <h1>LUDO X-TREME</h1>
+            <div class="credit">MAKE BY SAKIL</div>
+        </div>
+        
+        <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+            <button onclick="startGame('local')">▶ Play Local Match</button>
+            
+            <div style="margin: 25px 0; color: #aaa; font-size: 12px; letter-spacing: 2px;">● MULTIPLAYER ●</div>
+            
+            <button class="btn-online" onclick="createRoom()">🌐 Create Room</button>
+            
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <input type="text" id="join-code" placeholder="Enter 6-Digit Code" maxlength="6">
+                <button class="btn-join" style="width: 130px;" onclick="joinRoom()">Join</button>
+            </div>
+        </div>
+        
+        <a href="https://t.me/Sharechat_ns_098" target="_blank" class="btn-telegram">📢 JOIN TELEGRAM & CONTACT</a>
+    </div>
+
+    <!-- ================= 2. Online Waiting Room ================= -->
+    <div id="screen-room" class="container hidden">
+        <div>
+            <h2 style="color: #00C9FF; font-weight: 800; letter-spacing: 2px;">ROOM LOBBY</h2>
+            <div class="credit">MAKE BY SAKIL</div>
+        </div>
+        
+        <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+            <p style="color: #ccc; font-size: 14px;">Share this code with your friends:</p>
+            <div class="room-code-box" id="display-room-code">000000</div>
+            
+            <div class="player-list">
+                <h4 style="color: #92FE9D; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;" id="player-count">Players: 1 / 4</h4>
+                <p style="font-weight:bold; color: #fff;">🟢 You (Host)</p>
+                <p id="waiting-text" style="color: #888; font-style: italic; margin-top: 5px;">Waiting for others to join...</p>
+            </div>
+        </div>
+
+        <div>
+            <button onclick="startGame('online')" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">Start Game</button>
+            <button onclick="showScreen('screen-lobby')" style="background: rgba(255,255,255,0.1); box-shadow: none;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ================= 3. Main Game Board ================= -->
+    <div id="screen-game" class="container hidden">
+        <div class="game-header">
+            <div class="credit" style="margin:0; font-size: 11px;">MAKE BY SAKIL</div>
+            <button class="menu-btn" onclick="location.reload()">Quit Match</button>
+        </div>
+
+        <div class="board-wrapper">
+            <div class="ludo-board" id="board">
+                <!-- Board Structure Generated Dynamically -->
+            </div>
+        </div>
+
+        <div class="controls-area">
+            <div class="turn-box">
+                <div class="turn-indicator" id="turn-display" style="background: #E74C3C; color: white;">Red's Turn</div>
+                <p style="font-size: 12px; color: #aaa; margin-top: 6px; font-weight: 600;" id="game-status">Tap dice to roll!</p>
+            </div>
+            <!-- Custom Premium Dice -->
+            <div class="dice" id="dice" onclick="rollDice()">
+                <div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div>
+                <div class="dot" id="d4"></div><div class="dot" id="d5"></div><div class="dot" id="d6"></div>
+                <div class="dot" id="d7"></div><div class="dot" id="d8"></div><div class="dot" id="d9"></div>
+            </div>
+        </div>
+
+        <!-- Live Chat Box -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-box">
+                <div class="chat-msg" style="color:#00ffcc; background: rgba(0, 255, 204, 0.1); border-color:#00ffcc;">System: Match Started! Good Luck.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button onclick="sendChat()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JavaScript Core Engine ================= -->
+    <script>
+        // --- Navigation ---
+        function showScreen(id) { document.querySelectorAll('.container').forEach(el => el.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+        function createRoom() {
+            let code = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('display-room-code').innerText = code;
+            showScreen('screen-room');
+            setTimeout(() => { document.getElementById('waiting-text').innerHTML = "🟢 Player 2 joined!<br>Ready to start."; document.getElementById('player-count').innerText = "Players: 2 / 4"; }, 3500);
+        }
+        function joinRoom() {
+            let code = document.getElementById('join-code').value;
+            if(code.length === 6) { alert("Connecting to server..."); setTimeout(() => { startGame('online'); }, 1500); } 
+            else { alert("Please enter a valid 6-digit code."); }
+        }
+
+        // --- Chat System ---
+        document.getElementById("chat-input").addEventListener("keypress", function(e) { if(e.key === "Enter") sendChat(); });
+        function sendChat() {
+            let input = document.getElementById("chat-input"); let text = input.value.trim(); if(text === "") return;
+            let chatBox = document.getElementById("chat-box");
+            let msg = document.createElement("div"); msg.className = "chat-msg self"; msg.innerText = text;
+            chatBox.appendChild(msg); chatBox.scrollTop = chatBox.scrollHeight; input.value = "";
+            setTimeout(() => { let reply = document.createElement("div"); reply.className = "chat-msg"; let replies =["Nice move!", "Oops!", "I will win this!", "Hurry up!", "Wow!"]; reply.innerText = "Opponent: " + replies[Math.floor(Math.random() * replies.length)]; chatBox.appendChild(reply); chatBox.scrollTop = chatBox.scrollHeight; }, 2500);
+        }
+
+        // --- Audio Synthesizer (No external files needed) ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext; let audioCtx;
+        function initAudio() { if (!audioCtx) audioCtx = new AudioContext(); }
+        function playSound(type) {
+            initAudio(); if(!audioCtx) return;
+            let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination);
+            if (type === 'roll') { osc.type = 'triangle'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1); gain.gain.setValueAtTime(0.5, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1); osc.start(); osc.stop(audioCtx.currentTime + 0.1); } 
+            else if (type === 'move') { osc.type = 'sine'; osc.frequency.setValueAtTime(500, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(700, audioCtx.currentTime + 0.08); gain.gain.setValueAtTime(0.4, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08); osc.start(); osc.stop(audioCtx.currentTime + 0.08); } 
+            else if (type === 'kill') { osc.type = 'square'; osc.frequency.setValueAtTime(1000, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.4); gain.gain.setValueAtTime(0.5, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4); osc.start(); osc.stop(audioCtx.currentTime + 0.4); } 
+        }
+
+        // --- Dice Display Logic ---
+        function setDiceDots(num) {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(d => d.style.display = 'none');
+            const map = {
+                1: [5], 2: [1, 9], 3: [1, 5, 9], 4:[1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6:[1, 3, 4, 6, 7, 9]
+            };
+            if(map[num]) map[num].forEach(i => document.getElementById('d' + i).style.display = 'block');
+        }
+
+        // --- Game Setup ---
+        const boardEl = document.getElementById('board');
+        const colors = ['red', 'green', 'yellow', 'blue'];
+        const hexColors =['#E74C3C', '#2ECC71', '#F1C40F', '#3498DB'];
+        
+        // Exact 52 Step track for Ludo
+        const track = [[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8], // Red -> Green
+            [1,8],[2,8],[3,8],[4,8],[5,8], [6,9],[6,10],[6,11],[6,12],[6,13],[6,14], [7,14],[8,14], // Green -> Yellow
+            [8,13],[8,12],[8,11],[8,10],[8,9], [9,8],[10,8],[11,8],[12,8],[13,8],[14,8], [14,7],[14,6], // Yellow -> Blue
+            [13,6],[12,6],[11,6],[10,6],[9,6], [8,5],[8,4],[8,3],[8,2],[8,1],[8,0], [7,0], [6,0] // Blue -> Red
+        ];
+        const safeSpots =[0, 8, 13, 21, 26, 34, 39, 47];
+        
+        const homePaths = {
+            0: [[7,1],[7,2],[7,3],[7,4],[7,5]], // Red Home
+            1: [[1,7],[2,7],[3,7],[4,7],[5,7]], // Green
+            2: [[7,13],[7,12],[7,11],[7,10],[7,9]], // Yellow
+            3: [[13,7],[12,7],[11,7],[10,7],[9,7]] // Blue
+        };
+
+        const basePositions = {
+            0: [[2,2],[2,4],[4,2],[4,4]], // Red Box
+            1: [[2,10],[2,12],[4,10],[4,12]], // Green Box
+            2: [[10,10],[10,12],[12,10],[12,12]], // Yellow Box
+            3: [[10,2],[10,4],[12,2],[12,4]] // Blue Box
+        };
+
+        let gameState =[];
+        let currentPlayer = 0;
+        let currentRoll = 0;
+        let isProcessing = false; // Locks the game state to prevent double clicks
+
+        function drawBoard() {
+            boardEl.innerHTML = '';
+            for (let r = 0; r < 15; r++) {
+                for (let c = 0; c < 15; c++) {
+                    let cell = document.createElement('div'); cell.classList.add('cell');
+                    
+                    let trackIdx = track.findIndex(p => p[0]===r && p[1]===c);
+                    if (trackIdx !== -1) {
+                        if (safeSpots.includes(trackIdx)) cell.classList.add('safe');
+                        if (trackIdx === 0) cell.classList.add('bg-red');
+                        if (trackIdx === 13) cell.classList.add('bg-green');
+                        if (trackIdx === 26) cell.classList.add('bg-yellow');
+                        if (trackIdx === 39) cell.classList.add('bg-blue');
+                    }
+                    if (r === 7 && c >= 1 && c <= 5) cell.classList.add('bg-red');
+                    if (c === 7 && r >= 1 && r <= 5) cell.classList.add('bg-green');
+                    if (r === 7 && c >= 9 && c <= 13) cell.classList.add('bg-yellow');
+                    if (c === 7 && r >= 9 && r <= 13) cell.classList.add('bg-blue');
+                    boardEl.appendChild(cell);
+                }
+            }
+            
+            // Draw Beautiful Bases
+            let centerStr = `
+                <div class="base red"><div class="base-inner"><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div></div></div>
+                <div class="base green"><div class="base-inner"><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div></div></div>
+                <div class="base blue"><div class="base-inner"><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div></div></div>
+                <div class="base yellow"><div class="base-inner"><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div><div class="base-circle"></div></div></div>
+                <div style="position:absolute;top:40%;left:40%;width:20%;height:20%;background:#111;z-index:5;display:flex;justify-content:center;align-items:center;color:#fff;font-weight:900;letter-spacing:2px;border:3px solid #ccc;border-radius:5px;box-shadow:inset 0 0 10px #000;">HOME</div>
+            `;
+            boardEl.insertAdjacentHTML('beforeend', centerStr);
+        }
+
+        function startGame(type) {
+            initAudio(); showScreen('screen-game'); drawBoard(); setDiceDots(6);
+            gameState =[];
+            for (let p = 0; p < 4; p++) {
+                let pTokens =[];
+                for (let t = 0; t < 4; t++) {
+                    let el = document.createElement('div'); el.classList.add('token', colors[p]);
+                    el.onclick = () => handleTokenClick(p, t);
+                    boardEl.appendChild(el);
+                    pTokens.push({ pos: -1, el: el }); 
+                }
+                gameState.push(pTokens);
+            }
+            updateVisuals(); updateTurnDisplay();
+        }
+
+        // --- Core Movement & Stacking Logic ---
+        function getCoords(pIdx, pos, tIdx) {
+            if (pos === -1) return basePositions[pIdx][tIdx]; 
+            if (pos >= 56) return[7, 7]; // Center Home
+            if (pos < 51) {
+                let offset =[0, 13, 26, 39][pIdx];
+                return track[(pos + offset) % 52];
+            } else {
+                return homePaths[pIdx][pos - 51];
+            }
+        }
+
+        function updateVisuals() {
+            let occupied = {}; // Track overlapping tokens to shrink them!
+            
+            for (let p = 0; p < 4; p++) {
+                for (let t = 0; t < 4; t++) {
+                    let token = gameState[p][t];
+                    if (token.pos >= 56) { token.el.style.display = 'none'; continue; }
+                    
+                    let coords = getCoords(p, token.pos, t);
+                    let key = `${coords[0]},${coords[1]}`;
+                    if(!occupied[key]) occupied[key] = [];
+                    occupied[key].push(token.el);
+                    
+                    // Base positioning in grid terms
+                    token.el.style.top = `calc(${coords[0]} * (100% / 15) + (100% / 30))`;
+                    token.el.style.left = `calc(${coords[1]} * (100% / 15) + (100% / 30))`;
+                }
+            }
+
+            // Guti Stacking Magic (Prevents overlapping disturbances)
+            for (let key in occupied) {
+                let list = occupied[key];
+                let len = list.length;
+                list.forEach((el, index) => {
+                    if (len === 1) {
+                        el.style.transform = "translate(-50%, -50%) scale(1)";
+                    } else if (len === 2) {
+                        el.style.transform = `translate(${index === 0 ? '-90%' : '-10%'}, -50%) scale(0.75)`;
+                    } else if (len === 3) {
+                        let offsets =['-100%', '-50%', '0%'];
+                        el.style.transform = `translate(${offsets[index]}, ${index === 1 ? '-80%' : '-20%'}) scale(0.65)`;
+                    } else {
+                        let ox = index % 2 === 0 ? '-90%' : '-10%';
+                        let oy = index < 2 ? '-90%' : '-10%';
+                        el.style.transform = `translate(${ox}, ${oy}) scale(0.6)`;
+                    }
+                });
+            }
+        }
+
+        function rollDice() {
+            if (isProcessing) return;
+            isProcessing = true;
+            initAudio();
+            
+            let dice = document.getElementById('dice'); dice.classList.add('rolling');
+            
+            let count = 0;
+            let rollInterval = setInterval(() => {
+                playSound('roll');
+                setDiceDots(Math.floor(Math.random() * 6) + 1);
+                count++;
+                if (count > 8) {
+                    clearInterval(rollInterval);
+                    dice.classList.remove('rolling');
+                    currentRoll = Math.floor(Math.random() * 6) + 1;
+                    setDiceDots(currentRoll);
+                    document.getElementById('game-status').innerText = `Rolled a ${currentRoll}!`;
+                    checkValidMoves();
+                }
+            }, 100);
+        }
+
+        function checkValidMoves() {
+            let valid =[];
+            let pTokens = gameState[currentPlayer];
+            
+            for (let t = 0; t < 4; t++) {
+                let pos = pTokens[t].pos;
+                if (pos >= 56) continue;
+                if (pos === -1 && currentRoll === 6) valid.push(t);
+                else if (pos > -1 && pos + currentRoll <= 56) valid.push(t);
+            }
+
+            if (valid.length === 0) {
+                setTimeout(() => { isProcessing = false; nextTurn(); }, 1000);
+            } else {
+                valid.forEach(t => pTokens[t].el.classList.add('highlight'));
+            }
+        }
+
+        // --- Safe Step-by-step Movement Engine ---
+        async function handleTokenClick(pIdx, tIdx) {
+            let token = gameState[pIdx][tIdx];
+            if (!token.el.classList.contains('highlight')) return;
+
+            // Remove all highlights immediately
+            gameState[pIdx].forEach(t => t.el.classList.remove('highlight'));
+
+            if (token.pos === -1) {
+                // Spawn Out of Base
+                token.pos = 0;
+                playSound('move');
+                updateVisuals();
+                setTimeout(() => finishMove(pIdx, tIdx), 400);
+            } else {
+                // Async Step-by-Step Walk
+                for (let i = 0; i < currentRoll; i++) {
+                    token.pos++;
+                    playSound('move');
+                    updateVisuals();
+                    await new Promise(r => setTimeout(r, 250)); // Wait between steps
+                }
+                setTimeout(() => finishMove(pIdx, tIdx), 200);
+            }
+        }
+
+        function finishMove(pIdx, tIdx) {
+            let token = gameState[pIdx][tIdx];
+            let extraTurn = false;
+
+            if (token.pos === 56) {
+                playSound('kill'); extraTurn = true; // Win sound
+            } else {
+                // Check Capture (Kill)
+                let myAbsPos = token.pos < 51 ? (token.pos +[0, 13, 26, 39][pIdx]) % 52 : -1;
+                if (myAbsPos !== -1 && !safeSpots.includes(myAbsPos)) {
+                    for (let op = 0; op < 4; op++) {
+                        if (op === pIdx) continue;
+                        for (let ot = 0; ot < 4; ot++) {
+                            let enemy = gameState[op][ot];
+                            if (enemy.pos > -1 && enemy.pos < 51) {
+                                let enemyAbsPos = (enemy.pos + [0, 13, 26, 39][op]) % 52;
+                                if (enemyAbsPos === myAbsPos) {
+                                    enemy.pos = -1; // Kill!
+                                    playSound('kill');
+                                    extraTurn = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            updateVisuals();
+
+            // Check Game Over
+            if (gameState[pIdx].every(t => t.pos >= 56)) {
+                alert(`PLAYER ${colors[pIdx].toUpperCase()} WINS! 🎉`);
+                location.reload(); return;
+            }
+
+            isProcessing = false;
+            if (currentRoll === 6 || extraTurn) {
+                document.getElementById('game-status').innerText = "EXTRA TURN! Roll again.";
+            } else {
+                nextTurn();
+            }
+        }
+
+        function nextTurn() {
+            currentPlayer = (currentPlayer + 1) % 4;
+            setDiceDots(6);
+            updateTurnDisplay();
+        }
+
+        function updateTurnDisplay() {
+            let display = document.getElementById('turn-display');
+            display.innerText = `${colors[currentPlayer]}'s Turn`;
+            display.style.background = hexColors[currentPlayer];
+            document.getElementById('game-status').innerText = "Tap dice to roll!";
+        }
+    </script>
+</body>
+</html>
+
